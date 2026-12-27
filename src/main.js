@@ -421,6 +421,8 @@ if ('IntersectionObserver' in window && !reduce){
 const servicesSec = document.getElementById('services');
 const steps = Array.from(document.querySelectorAll('.step'));
 const stepRail = document.getElementById('stepRail');
+const dots = Array.from(document.querySelectorAll('.svc__dot'));
+if (dots[0]) dots[0].classList.add('is-active');
 
 function layoutServices(){
   if (!servicesSec) return;
@@ -471,7 +473,6 @@ function updateServices(){
     const exit = clamp01((local - 0.82) / 0.32);
     const on = local > -0.32 && local < 1.2;
     el.style.opacity = on ? (enter * (1 - exit)).toFixed(3) : '0';
-    el.style.transform = `translate3d(0,${((1 - enter) * 46 - exit * 46).toFixed(1)}px,0)`;
     el.classList.toggle('is-on', local > -0.15 && local < 1.0);
     /* the text hands over cleanly: one name on screen at a time, never two */
     const meta = el.querySelector('.step__meta');
@@ -495,6 +496,7 @@ function updateServices(){
     const idx = Math.min(steps.length - 1, Math.max(0, Math.floor(f)));
     const prev = stepRail.dataset.active;
     stepRail.dataset.active = String(idx);
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
     if (prev !== undefined && prev !== '' && prev !== String(idx)) sparkle(steps[idx]);
   }
 }
