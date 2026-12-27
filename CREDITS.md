@@ -19,3 +19,7 @@ current terms for commercial use before a paid launch, or drop in the salon's
 own product shots — the files are plain transparent images in assets/tools/.
 
 The opening cue is 3.3 s, built from the same Mixkit free sound effects.
+
+## Service photographs
+
+Six Pexels photographs (free licence) stand in for the salon's own shots in the menu section: 7447135 (haircut), 3993311 (colour), 20092123 (hair wash), 37710473 (bridal), 6663382 (facial), 8867554 (beard). Replace with the salon's own photographs when they arrive.

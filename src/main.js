@@ -275,7 +275,7 @@ window.addEventListener('pointermove', e => {
 }, { passive: true });
 
 window.addEventListener('resize', resize);
-init3d();
+try{ init3d(); }catch(e){ ready3d = false; }
 
 if ('IntersectionObserver' in window && inkSection){
   new IntersectionObserver(entries => {
@@ -434,6 +434,27 @@ function layoutServices(){
   servicesSec.style.height = Math.round(window.innerHeight + per * steps.length) + 'px';
 }
 
+function sparkle(step){
+  if (reduce || !step) return;
+  const meta = step.querySelector('.step__meta');
+  if (!meta) return;
+  const burst = document.createElement('span');
+  burst.className = 'spark-burst';
+  burst.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 7; i++){
+    const bit = document.createElement('i');
+    const a = (i / 7) * Math.PI * 2 + 0.35;
+    const r = 24 + Math.random() * 34;
+    bit.style.setProperty('--x', (Math.cos(a) * r).toFixed(1) + 'px');
+    bit.style.setProperty('--y', (Math.sin(a) * r * 0.62 - 10).toFixed(1) + 'px');
+    bit.style.setProperty('--d', String(i * 26) + 'ms');
+    bit.style.setProperty('--s', (4 + Math.random() * 4).toFixed(1) + 'px');
+    burst.appendChild(bit);
+  }
+  meta.appendChild(burst);
+  setTimeout(() => burst.remove(), 900);
+}
+
 function updateServices(){
   if (!servicesSec || !steps.length) return;
   if (servicesSec.classList.contains('is-static')) return;
@@ -462,7 +483,9 @@ function updateServices(){
   if (stepRail){
     stepRail.style.setProperty('--p', p.toFixed(4));
     const idx = Math.min(steps.length - 1, Math.max(0, Math.floor(f)));
+    const prev = stepRail.dataset.active;
     stepRail.dataset.active = String(idx);
+    if (prev !== undefined && prev !== '' && prev !== String(idx)) sparkle(steps[idx]);
   }
 }
 
