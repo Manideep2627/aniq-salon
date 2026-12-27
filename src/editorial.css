@@ -322,3 +322,7 @@ blockquote cite{color:var(--muted)}
 .nav__links a{color:rgba(25,22,20,.66);text-shadow:none}
 .nav__links a:hover{color:var(--ink-2)}
 .hero__inner{padding-top:clamp(96px,13vh,132px)}
+
+/* band 1: a detail crop so it does not repeat the hero frame */
+.band__photo--detail img{object-position:36% 74%;transform:scale(1.42)!important}
+.band.in .band__photo--detail img{transform:scale(1.46)!important}
