@@ -66,7 +66,20 @@ if (reduce){
   if (gateEl) gateEl.style.display = 'none';
   const ctl = initIntro();
   ctl.build();
-  window.__seekIntro = ms => ctl.seek(ms);
+  window.__seekIntro = ms => {
+    ctl.seek(ms);
+    const veil = document.getElementById('introVeil');
+    if (veil){
+      const k = Math.max(0, Math.min(1, (ms - 2770) / 560));
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      veil.style.clipPath = 'circle(' + (e * 145).toFixed(1) + '% at 50% 50%)';
+    }
+    const sub = document.querySelector('.intro__sub');
+    if (sub) sub.classList.toggle('is-on', ms > 1620);
+    const rule = document.querySelector('.intro__rule');
+    if (rule) rule.classList.toggle('is-on', ms > 1500);
+    if (hero) hero.classList.toggle('is-ready', ms > 2530);
+  };
 } else {
   // warm the stage and its textures up while the gate is on screen
   const ctl = initIntro();
