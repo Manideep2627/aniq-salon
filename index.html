@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aniq Unisex Salon · Beauty & Tattoos — Mangalagiri</title>
+<meta name="description" content="Aniq Unisex Salon, Beauty & Tattoos in Mangalagiri. Hair, colour, bridal, skin and tattoos. Open 9 AM to 10 PM, Sundays from 8 AM. 4.7 stars on Google." />
+<meta name="theme-color" content="#f2e9dc" />
+<meta property="og:title" content="Aniq Unisex Salon · Beauty & Tattoos" />
+<meta property="og:description" content="Hair, colour, bridal, skin and ink in Mangalagiri. Open till 10 PM, seven days a week." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scrollbar" aria-hidden="true"><span id="scrollLine"></span></div>
+
+<div class="gate" id="gate">
+  <div class="gate__inner">
+    <p class="gate__kicker">Aniq · Mangalagiri</p>
+    <button class="gate__btn" id="gateBtn" type="button">
+      <span class="gate__ring" aria-hidden="true"></span>
+      Tap to enter
+    </button>
+    <p class="gate__note">Sound on · three seconds</p>
+    <button class="gate__skip" id="gateSkip" type="button">Enter without sound</button>
+  </div>
+</div>
+
+<div class="intro" id="intro">
+  <canvas class="intro__canvas" id="introCanvas" aria-hidden="true"></canvas>
+  <div class="intro__stage">
+    <div class="intro__rule"></div>
+    <div class="intro__sub">Mangalagiri · Salon &amp; Tattoo Studio</div>
+  </div>
+  <div class="intro__bar intro__bar--top" aria-hidden="true"></div>
+  <div class="intro__bar intro__bar--bottom" aria-hidden="true"></div>
+  <div class="intro__veil" id="introVeil" aria-hidden="true"></div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">ANIQ<span class="nav__slash">/</span><span class="nav__brandsub">Salon &amp; Tattoos</span></a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#studio">Studio</a>
+    <a href="#services">Menu</a>
+    <a href="#ink">Ink</a>
+    <a href="#work">Work</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn btn--dark btn--sm" href="https://wa.me/919121428989" target="_blank" rel="noopener">Book</a>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <div class="hero__deco" aria-hidden="true">
+      <span class="spark spark--1">✳</span>
+      <span class="spark spark--2">✦</span>
+      <span class="spark spark--3">✳</span>
+    </div>
+    <img class="obj obj--scissors" id="objScissors" src="assets/obj/o3990146.png" alt="" aria-hidden="true" />
+    <img class="obj obj--comb" id="objComb" src="assets/obj/o8468152.png" alt="" aria-hidden="true" />
+    <svg class="obj obj--bottle" id="objBottle" viewBox="0 0 120 300" aria-hidden="true">
+      <rect x="38" y="8" width="44" height="26" rx="6" fill="#171310"/>
+      <rect x="26" y="34" width="68" height="20" rx="4" fill="#3a2a20"/>
+      <path d="M30 54h60c8 0 14 8 14 18v206c0 8-6 14-14 14H30c-8 0-14-6-14-14V72c0-10 6-18 14-18z" fill="#b4653f"/>
+      <rect x="26" y="120" width="68" height="78" rx="6" fill="#f2e9dc" opacity=".92"/>
+      <text x="60" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#3a2a20">ANIQ</text>
+      <text x="60" y="172" text-anchor="middle" font-family="Helvetica,Arial" font-size="7" letter-spacing="2" fill="#3a2a20">HAIR CARE</text>
+    </svg>
+
+    <div class="hero__inner">
+      <p class="kicker" data-hero="1">Mangalagiri · Unisex salon &amp; tattoo studio</p>
+      <h1 class="hero__title">
+        <span class="line line--solid"><span>Hair</span></span>
+        <span class="line line--outline"><span>Beauty</span></span>
+        <span class="line line--script"><span>&amp; ink</span></span>
+      </h1>
+      <div class="hero__foot" data-hero="3">
+        <p class="hero__sub">Cuts, colour, bridal and skin on Bharat Singh Nagar, beside VJP &amp; DLB Degree College. Open nine to ten, Sundays from eight.</p>
+        <div class="hero__cta">
+          <a class="btn btn--dark" href="https://wa.me/919121428989" target="_blank" rel="noopener">Book on WhatsApp</a>
+          <a class="btn btn--line" href="#services">See the menu</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__stats" data-hero="4">
+      <div class="stat"><strong>4.7</strong><span>101 Google reviews</span></div>
+      <div class="stat"><strong>7 days</strong><span>open till 10 PM</span></div>
+      <div class="stat"><strong>Mangalagiri</strong><span>Andhra Pradesh</span></div>
+      <div class="hero__scroll"><span></span>Scroll</div>
+    </div>
+  </section>
+
+  <section class="studio" id="studio">
+    <div class="studio__ghost" aria-hidden="true">Aniq</div>
+    <div class="studio__grid">
+      <div class="studio__media" data-reveal>
+        <img src="assets/interior-stylist.jpg" alt="A stylist at work inside the salon" data-parallax="0.06" />
+        <span class="studio__tag">Bharat Singh Nagar</span>
+      </div>
+      <div class="studio__copy">
+        <p class="label" data-reveal>The studio</p>
+        <h2 data-reveal>A neighbourhood salon that works like a studio.</h2>
+        <p data-reveal>Aniq is a unisex salon and tattoo studio on Bharat Singh Nagar, beside VJP &amp; DLB Degree College. Hair, colour, skin and bridal on one side of the menu; tattoos on the other.</p>
+        <p data-reveal>Nine in the morning to ten at night, six days a week, and from eight on Sundays — long enough for a cut after college or a bridal trial before the wedding.</p>
+        <div class="studio__figures" data-reveal>
+          <div><strong>4.7</strong><span>Google rating</span></div>
+          <div><strong>101</strong><span>reviews</span></div>
+          <div><strong>7 days</strong><span>open every week</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="services__ghost" aria-hidden="true">Menu</div>
+    <div class="services__head">
+      <p class="label" data-reveal>What we do</p>
+      <h2 data-reveal>Everything under<br /><em>one roof.</em></h2>
+      <p class="services__note" data-reveal>Prices are starting points. Colour, keratin and bridal are quoted after a look at your hair.</p>
+    </div>
+    <ul class="menu" id="menu">
+      <li class="menu__row" data-reveal data-img="assets/cut-work.jpg">
+        <span class="menu__no">01</span>
+        <span class="menu__name">Haircut &amp; finish</span>
+        <span class="menu__desc">Cut, blow-dry and styling for men and women</span>
+        <span class="menu__price">from ₹299</span>
+      </li>
+      <li class="menu__row" data-reveal data-img="assets/colour-work.jpg">
+        <span class="menu__no">02</span>
+        <span class="menu__name">Hair colour</span>
+        <span class="menu__desc">Global, highlights, balayage, grey coverage</span>
+        <span class="menu__price">from ₹1,200</span>
+      </li>
+      <li class="menu__row" data-reveal data-img="assets/colour-client.jpg">
+        <span class="menu__no">03</span>
+        <span class="menu__name">Hair spa &amp; treatments</span>
+        <span class="menu__desc">Keratin, smoothening, botox, scalp therapy</span>
+        <span class="menu__price">from ₹1,500</span>
+      </li>
+      <li class="menu__row" data-reveal data-img="assets/bridal.jpg">
+        <span class="menu__no">04</span>
+        <span class="menu__name">Bridal &amp; party makeup</span>
+        <span class="menu__desc">HD makeup, draping, hair styling, trial</span>
+        <span class="menu__price">from ₹6,000</span>
+      </li>
+      <li class="menu__row" data-reveal data-img="assets/detail-flowers.jpg">
+        <span class="menu__no">05</span>
+        <span class="menu__name">Skin &amp; facials</span>
+        <span class="menu__desc">Clean-up, de-tan, hydra-facial, threading</span>
+        <span class="menu__price">from ₹500</span>
+      </li>
+      <li class="menu__row" data-reveal data-img="assets/styling.jpg">
+        <span class="menu__no">06</span>
+        <span class="menu__name">Men's grooming</span>
+        <span class="menu__desc">Beard sculpt, shave, de-tan, head massage</span>
+        <span class="menu__price">from ₹199</span>
+      </li>
+      <li class="menu__row" data-reveal data-img="assets/interior-chairs.jpg">
+        <span class="menu__no">07</span>
+        <span class="menu__name">Tattoos &amp; piercing</span>
+        <span class="menu__desc">Custom design, cover-ups, piercing, aftercare</span>
+        <span class="menu__price">by appointment</span>
+      </li>
+    </ul>
+    <div class="menu__preview" id="menuPreview" aria-hidden="true"><img alt="" /></div>
+  </section>
+
+  <section class="ink" id="ink">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="ink__inner">
+      <p class="label label--light" data-reveal>At the back of the menu</p>
+      <h2 class="ink__title" data-reveal><span>Ink</span></h2>
+      <p class="ink__copy" data-reveal>Custom work, cover-ups and piercing, drawn for you and done in one sitting. By appointment — send a reference and we will price it.</p>
+      <a class="btn btn--light" href="https://wa.me/919121428989" target="_blank" rel="noopener" data-reveal>Ask about a tattoo</a>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="work__head">
+      <p class="label" data-reveal>Inside</p>
+      <h2 data-reveal>Light, mirrors, and<br /><em>a lot of chairs.</em></h2>
+    </div>
+    <div class="work__grid">
+      <figure class="work__item work__item--a" data-reveal><img src="assets/interior-wide.jpg" alt="Round mirrors and leather chairs along the salon wall" data-parallax="0.05" /></figure>
+      <figure class="work__item work__item--b" data-reveal><img src="assets/stylist-work.jpg" alt="A stylist working on a client's hair" data-parallax="0.09" /></figure>
+      <figure class="work__item work__item--c" data-reveal><img src="assets/portrait-hair.jpg" alt="Finished colour and styling" data-parallax="0.04" /></figure>
+      <figure class="work__item work__item--d" data-reveal><img src="assets/salon-floor.jpg" alt="The salon floor during a busy evening" data-parallax="0.08" /></figure>
+      <figure class="work__item work__item--e" data-reveal><img src="assets/bridal-detail.jpg" alt="Bridal makeup in progress" data-parallax="0.06" /></figure>
+    </div>
+  </section>
+
+  <section class="voices" id="voices">
+    <div class="voices__inner">
+      <div class="voices__score" data-reveal>
+        <span class="voices__num">4.7</span>
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span class="voices__meta">101 reviews on Google</span>
+      </div>
+      <div class="voices__quotes">
+        <blockquote data-reveal>
+          <p>“Good service and quality staff.”</p>
+          <cite>Google review</cite>
+        </blockquote>
+        <blockquote data-reveal>
+          <p>“Ambience is so cool, prices are budget friendly as always.”</p>
+          <cite>Google review</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="visit__grid">
+      <div class="visit__info">
+        <p class="label" data-reveal>Visit</p>
+        <h2 data-reveal>Walk in, or<br /><em>book a chair.</em></h2>
+        <dl class="hours" data-reveal>
+          <div><dt>Monday – Saturday</dt><dd>9:00 AM – 10:00 PM</dd></div>
+          <div><dt>Sunday</dt><dd>8:00 AM – 10:00 PM</dd></div>
+        </dl>
+        <address data-reveal>
+          H.No 1, Bharat Singh Nagar, 1506Y/1,<br />
+          beside VJP &amp; DLB Degree College,<br />
+          Mangalagiri, Andhra Pradesh 522503
+        </address>
+        <p class="visit__links" data-reveal>
+          <a href="tel:+919121428989">+91 91214 28989</a>
+          <a href="https://maps.app.goo.gl/jGSRDB5c1HYZRkZZ9?g_st=ac" target="_blank" rel="noopener">Open in Maps</a>
+        </p>
+      </div>
+      <form class="booking" id="booking" novalidate data-reveal>
+        <p class="booking__title">Request an appointment</p>
+        <label>Name<input name="name" type="text" autocomplete="name" required placeholder="Your name" /></label>
+        <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit number" /></label>
+        <div class="booking__row">
+          <label>Service
+            <select name="service">
+              <option>Haircut &amp; finish</option>
+              <option>Hair colour</option>
+              <option>Hair spa &amp; treatments</option>
+              <option>Bridal &amp; party makeup</option>
+              <option>Skin &amp; facials</option>
+              <option>Men's grooming</option>
+              <option>Tattoos &amp; piercing</option>
+            </select>
+          </label>
+          <label>Date<input name="date" type="date" /></label>
+        </div>
+        <button class="btn btn--dark btn--full" type="submit">Send on WhatsApp</button>
+        <p class="booking__note" id="bookingNote">Opens WhatsApp with your details already typed. Nothing is sent until you press send there.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot__mark">ANIQ</div>
+    <div class="foot__meta">
+      <span>Aniq Unisex Salon · Beauty &amp; Tattoos</span>
+      <span>Mangalagiri, Andhra Pradesh</span>
+      <span><a href="tel:+919121428989">+91 91214 28989</a></span>
+    </div>
+    <p class="foot__credit">Preview built for Aniq. Placeholder photography from Pexels; the salon's own photos drop straight in.</p>
+  </footer>
+
+</main>
+
+<audio id="introAudio" src="assets/audio/intro.mp3" preload="auto"></audio>
+
+<div class="mobile-bar">
+  <a href="tel:+919121428989">Call</a>
+  <a class="mobile-bar__main" href="https://wa.me/919121428989" target="_blank" rel="noopener">Book on WhatsApp</a>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
