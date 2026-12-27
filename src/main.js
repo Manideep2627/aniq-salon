@@ -473,6 +473,14 @@ function updateServices(){
     el.style.opacity = on ? (enter * (1 - exit)).toFixed(3) : '0';
     el.style.transform = `translate3d(0,${((1 - enter) * 46 - exit * 46).toFixed(1)}px,0)`;
     el.classList.toggle('is-on', local > -0.15 && local < 1.0);
+    /* the text hands over cleanly: one name on screen at a time, never two */
+    const meta = el.querySelector('.step__meta');
+    if (meta){
+      const tIn = clamp01((local + 0.10) / 0.10);
+      const tOut = clamp01((local - 0.72) / 0.14);
+      meta.style.opacity = (tIn * (1 - tOut)).toFixed(3);
+      meta.style.visibility = (tIn * (1 - tOut)) > 0.02 ? 'visible' : 'hidden';
+    }
     const obj = el.querySelector('.step__obj');
     if (obj){
       const drift = Math.max(-0.6, Math.min(1.4, local));

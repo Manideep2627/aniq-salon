@@ -405,3 +405,6 @@ blockquote cite{color:var(--muted)}
   30%{opacity:1;transform:scale(1.15) rotate(35deg)}
   100%{opacity:0;transform:scale(.25) rotate(90deg)}
 }
+
+/* one service's copy at a time, also in the static fallback */
+.services.is-static .step__meta{opacity:1!important;visibility:visible!important}
