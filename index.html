@@ -124,57 +124,88 @@
   </section>
 
   <section class="services" id="services">
-    <div class="services__ghost" aria-hidden="true">Menu</div>
-    <div class="services__head">
-      <p class="label" data-reveal>What we do</p>
-      <h2 data-reveal>Everything under<br /><em>one roof.</em></h2>
-      <p class="services__note" data-reveal>Prices are starting points. Colour, keratin and bridal are quoted after a look at your hair.</p>
+    <div class="services__pin">
+      <div class="services__ghost" aria-hidden="true">Menu</div>
+      <div class="services__head">
+        <p class="label" data-reveal>What we do</p>
+        <h2 data-reveal>Everything under<br /><em>one roof.</em></h2>
+        <p class="services__note" data-reveal>Six things we do all day. Prices are starting points — colour, keratin and bridal are quoted after a look at your hair.</p>
+      </div>
+
+      <div class="steps" id="steps">
+        <article class="step">
+          <span class="step__ghost" aria-hidden="true">Cut</span>
+          <div class="step__obj"><img src="assets/tools/scissors.webp" alt="Salon scissors" loading="lazy" /></div>
+          <div class="step__meta">
+            <span class="step__no">01</span>
+            <h3>Haircut &amp; finish</h3>
+            <p class="step__desc">Cut, blow-dry and styling for men and women.</p>
+            <span class="step__price">from ₹299</span>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step__ghost" aria-hidden="true">Colour</span>
+          <div class="step__obj"><img src="assets/tools/comb.webp" alt="A tint comb" loading="lazy" /></div>
+          <div class="step__meta">
+            <span class="step__no">02</span>
+            <h3>Hair colour</h3>
+            <p class="step__desc">Global colour, highlights, balayage, grey coverage.</p>
+            <span class="step__price">from ₹1,200</span>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step__ghost" aria-hidden="true">Smooth</span>
+          <div class="step__obj"><img src="assets/tools/bottle.webp" alt="A bottle of hair serum" loading="lazy" /></div>
+          <div class="step__meta">
+            <span class="step__no">03</span>
+            <h3>Hair spa &amp; treatments</h3>
+            <p class="step__desc">Keratin, smoothening, botox, scalp therapy.</p>
+            <span class="step__price">from ₹1,500</span>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step__ghost" aria-hidden="true">Bridal</span>
+          <div class="step__obj"><img src="assets/tools/lipstick.webp" alt="A lipstick" loading="lazy" /></div>
+          <div class="step__meta">
+            <span class="step__no">04</span>
+            <h3>Bridal &amp; party makeup</h3>
+            <p class="step__desc">HD makeup, draping, hair styling and a trial.</p>
+            <span class="step__price">from ₹6,000</span>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step__ghost" aria-hidden="true">Skin</span>
+          <div class="step__obj"><img src="assets/tools/brush.webp" alt="A brush" loading="lazy" /></div>
+          <div class="step__meta">
+            <span class="step__no">05</span>
+            <h3>Skin &amp; facials</h3>
+            <p class="step__desc">Clean-up, de-tan, hydra-facial, threading.</p>
+            <span class="step__price">from ₹500</span>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step__ghost" aria-hidden="true">Shave</span>
+          <div class="step__obj"><img src="assets/tools/shaver.webp" alt="An electric shaver" loading="lazy" /></div>
+          <div class="step__meta">
+            <span class="step__no">06</span>
+            <h3>Men's grooming</h3>
+            <p class="step__desc">Beard sculpt, shave, de-tan, head massage.</p>
+            <span class="step__price">from ₹199</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="steps__rail" id="stepRail" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <p class="services__foot">Tattoos &amp; piercing are by appointment — <a href="https://wa.me/919121428989" target="_blank" rel="noopener">send a reference and we will price it</a>.</p>
     </div>
-    <ul class="menu" id="menu">
-      <li class="menu__row" data-reveal data-img="assets/cut-work.jpg">
-        <span class="menu__no">01</span>
-        <span class="menu__name">Haircut &amp; finish</span>
-        <span class="menu__desc">Cut, blow-dry and styling for men and women</span>
-        <span class="menu__price">from ₹299</span>
-      </li>
-      <li class="menu__row" data-reveal data-img="assets/colour-work.jpg">
-        <span class="menu__no">02</span>
-        <span class="menu__name">Hair colour</span>
-        <span class="menu__desc">Global, highlights, balayage, grey coverage</span>
-        <span class="menu__price">from ₹1,200</span>
-      </li>
-      <li class="menu__row" data-reveal data-img="assets/colour-client.jpg">
-        <span class="menu__no">03</span>
-        <span class="menu__name">Hair spa &amp; treatments</span>
-        <span class="menu__desc">Keratin, smoothening, botox, scalp therapy</span>
-        <span class="menu__price">from ₹1,500</span>
-      </li>
-      <li class="menu__row" data-reveal data-img="assets/bridal.jpg">
-        <span class="menu__no">04</span>
-        <span class="menu__name">Bridal &amp; party makeup</span>
-        <span class="menu__desc">HD makeup, draping, hair styling, trial</span>
-        <span class="menu__price">from ₹6,000</span>
-      </li>
-      <li class="menu__row" data-reveal data-img="assets/detail-flowers.jpg">
-        <span class="menu__no">05</span>
-        <span class="menu__name">Skin &amp; facials</span>
-        <span class="menu__desc">Clean-up, de-tan, hydra-facial, threading</span>
-        <span class="menu__price">from ₹500</span>
-      </li>
-      <li class="menu__row" data-reveal data-img="assets/styling.jpg">
-        <span class="menu__no">06</span>
-        <span class="menu__name">Men's grooming</span>
-        <span class="menu__desc">Beard sculpt, shave, de-tan, head massage</span>
-        <span class="menu__price">from ₹199</span>
-      </li>
-      <li class="menu__row" data-reveal data-img="assets/interior-chairs.jpg">
-        <span class="menu__no">07</span>
-        <span class="menu__name">Tattoos &amp; piercing</span>
-        <span class="menu__desc">Custom design, cover-ups, piercing, aftercare</span>
-        <span class="menu__price">by appointment</span>
-      </li>
-    </ul>
-    <div class="menu__preview" id="menuPreview" aria-hidden="true"><img alt="" /></div>
   </section>
 
   <section class="ink" id="ink">

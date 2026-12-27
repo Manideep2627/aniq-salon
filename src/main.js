@@ -66,20 +66,11 @@ if (reduce){
   if (gateEl) gateEl.style.display = 'none';
   const ctl = initIntro();
   ctl.build();
-  window.__seekIntro = ms => {
-    ctl.seek(ms);
-    const veil = document.getElementById('introVeil');
-    if (veil){
-      const k = Math.max(0, Math.min(1, (ms - 2770) / 560));
-      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      veil.style.clipPath = 'circle(' + (e * 145).toFixed(1) + '% at 50% 50%)';
-    }
-    const sub = document.querySelector('.intro__sub');
-    if (sub) sub.classList.toggle('is-on', ms > 1620);
-    const rule = document.querySelector('.intro__rule');
-    if (rule) rule.classList.toggle('is-on', ms > 1500);
-    if (hero) hero.classList.toggle('is-ready', ms > 2530);
-  };
+  window.__seekIntro = ms => ctl.seek(ms);
+} else {
+  // warm the stage and its textures up while the gate is on screen
+  const ctl = initIntro();
+  if (ctl) ctl.build();
 }
 
 /* ---------------------------------------------------------------- three.js */
@@ -359,7 +350,7 @@ layoutLooks();
 let looksRaf = 0;
 window.addEventListener('resize', () => {
   cancelAnimationFrame(looksRaf);
-  looksRaf = requestAnimationFrame(() => { layoutLooks(); updateMotion(scrollP); });
+  looksRaf = requestAnimationFrame(() => { layoutLooks(); layoutServices(); updateMotion(scrollP); updateServices(); });
 });
 window.addEventListener('load', layoutLooks);
 
@@ -385,6 +376,7 @@ function onScroll(){
   if (objB) objB.style.transform = `translate3d(0,${(scrollY * -0.34).toFixed(1)}px,0) rotate(${(-7 + scrollY * 0.04).toFixed(2)}deg)`;
 
   updateMotion(p);
+  updateServices();
 
   parallax.forEach(el => {
     const r = el.getBoundingClientRect();
@@ -394,7 +386,6 @@ function onScroll(){
   });
 }
 window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
 
 /* ---------------------------------------------------------------- reveal */
 const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
@@ -413,22 +404,57 @@ if ('IntersectionObserver' in window && !reduce){
   revealEls.forEach(el => el.classList.add('in'));
 }
 
-/* ---------------------------------------------------------------- menu preview */
-const preview = document.getElementById('menuPreview');
-const previewImg = preview ? preview.querySelector('img') : null;
-if (preview && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-  document.querySelectorAll('.menu__row').forEach(row => {
-    row.addEventListener('mouseenter', () => {
-      if (previewImg && row.dataset.img) previewImg.src = row.dataset.img;
-      preview.classList.add('on');
-    });
-    row.addEventListener('mousemove', e => {
-      preview.style.left = `${e.clientX + 140}px`;
-      preview.style.top = `${e.clientY}px`;
-    });
-    row.addEventListener('mouseleave', () => preview.classList.remove('on'));
-  });
+/* ---------------------------------------------------------------- services reveal */
+const servicesSec = document.getElementById('services');
+const steps = Array.from(document.querySelectorAll('.step'));
+const stepRail = document.getElementById('stepRail');
+
+function layoutServices(){
+  if (!servicesSec) return;
+  if (reduce || !steps.length){
+    servicesSec.classList.add('is-static');
+    servicesSec.style.height = '';
+    return;
+  }
+  servicesSec.classList.remove('is-static');
+  const per = window.innerHeight * (window.innerWidth < 760 ? 0.58 : 0.62);
+  servicesSec.style.height = Math.round(window.innerHeight + per * steps.length) + 'px';
 }
+
+function updateServices(){
+  if (!servicesSec || !steps.length) return;
+  if (servicesSec.classList.contains('is-static')) return;
+  const total = servicesSec.offsetHeight - window.innerHeight;
+  const r = servicesSec.getBoundingClientRect();
+  const p = total > 0 ? clamp01(-r.top / total) : 0;
+  const f = p * steps.length;
+
+  steps.forEach((el, i) => {
+    const local = f - i;
+    const enter = clamp01((local + 0.55) / 0.55);
+    const exit = clamp01((local - 0.72) / 0.45);
+    const on = local > -0.62 && local < 1.25;
+    el.style.opacity = on ? (enter * (1 - exit)).toFixed(3) : '0';
+    el.style.transform = `translate3d(0,${((1 - enter) * 46 - exit * 46).toFixed(1)}px,0)`;
+    el.classList.toggle('is-on', local > -0.15 && local < 1.0);
+    const obj = el.querySelector('.step__obj');
+    if (obj){
+      const drift = Math.max(-0.6, Math.min(1.4, local));
+      obj.style.transform = `translate3d(0,${(-drift * 26).toFixed(1)}px,0) rotate(${(drift * 8 - 4).toFixed(2)}deg) scale(${(1 + drift * 0.05).toFixed(3)})`;
+    }
+    const ghost = el.querySelector('.step__ghost');
+    if (ghost) ghost.style.transform = `translate3d(0,${(-local * 40).toFixed(1)}px,0)`;
+  });
+
+  if (stepRail){
+    stepRail.style.setProperty('--p', p.toFixed(4));
+    const idx = Math.min(steps.length - 1, Math.max(0, Math.floor(f)));
+    stepRail.dataset.active = String(idx);
+  }
+}
+
+layoutServices();
+window.addEventListener('load', layoutServices);
 
 /* ---------------------------------------------------------------- booking */
 const form = document.getElementById('booking');
@@ -464,3 +490,6 @@ if (form){
     note.classList.add('ok');
   });
 }
+
+/* kick the first pass after every block above is wired */
+onScroll();
