@@ -431,9 +431,9 @@ function updateServices(){
 
   steps.forEach((el, i) => {
     const local = f - i;
-    const enter = clamp01((local + 0.55) / 0.55);
-    const exit = clamp01((local - 0.72) / 0.45);
-    const on = local > -0.62 && local < 1.25;
+    const enter = clamp01((local + 0.28) / 0.45);
+    const exit = clamp01((local - 0.82) / 0.32);
+    const on = local > -0.32 && local < 1.2;
     el.style.opacity = on ? (enter * (1 - exit)).toFixed(3) : '0';
     el.style.transform = `translate3d(0,${((1 - enter) * 46 - exit * 46).toFixed(1)}px,0)`;
     el.classList.toggle('is-on', local > -0.15 && local < 1.0);
