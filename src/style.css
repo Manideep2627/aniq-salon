@@ -393,8 +393,12 @@ blockquote cite{display:block;margin-top:12px;font-style:normal;font-size:9.5px;
   .hero{min-height:94svh;padding-top:110px}
   .hero__scroll{display:none}
   .hero__stats{gap:16px 26px}
-  .obj--scissors{width:118px;right:-26px;top:17vh;opacity:.95}
-  .obj--bottle{width:52px;right:-6px;top:auto;bottom:30vh}
+  .obj--scissors{width:104px;right:-34px;top:24vh;opacity:.9;z-index:1}
+  .obj--bottle{width:44px;right:-10px;top:auto;bottom:24vh;z-index:1}
+  .hero__inner{position:relative;z-index:3}
+  .flier--a{width:84px}
+  .flier--b{width:56px}
+  .flier--c{width:52px}
   .studio__figures{gap:20px}
   .booking__row{grid-template-columns:1fr}
   .mobile-bar{
@@ -412,4 +416,55 @@ blockquote cite{display:block;margin-top:12px;font-style:normal;font-size:9.5px;
   [data-reveal],.hero [data-hero],.obj{opacity:1 !important;transform:none !important}
   .hero__title .line>span{transform:none !important}
   .intro{display:none}
+}
+
+/* ============ flying tools ============ */
+.fliers{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.flier{position:absolute;left:0;top:0;opacity:0;will-change:transform;transform:translate3d(-30vw,-30vh,0)}
+.flier img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 30px rgba(23,19,16,.26))}
+.flier--a{width:clamp(96px,13vw,196px)}
+.flier--a img{animation:flierBob 5.5s ease-in-out infinite alternate}
+.flier--b{width:clamp(64px,8vw,118px)}
+.flier--b img{animation:flierBob 4.2s ease-in-out infinite alternate-reverse}
+.flier--c{width:clamp(60px,7.5vw,110px)}
+.flier--c img{animation:flierBob 6.4s ease-in-out infinite alternate}
+@keyframes flierBob{from{margin-top:-12px}to{margin-top:12px}}
+@media (max-width:760px){ .flier--a{width:84px} .flier--b{width:56px} .flier--c{width:50px} }
+
+/* ============ looks ============ */
+.looks{position:relative;background:var(--bg)}
+.looks__pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(18px,3vw,40px);overflow:hidden;padding:clamp(56px,8vh,90px) 0 clamp(24px,5vh,60px)}
+.looks__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  max-width:1320px;width:100%;margin:0 auto;padding:0 var(--pad-x)}
+.looks__head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.6vw,4rem);line-height:1.02;
+  letter-spacing:-.01em;margin:6px 0 0}
+.looks__head h2 em{font-style:italic;color:var(--clay)}
+.looks__hint{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2);
+  white-space:nowrap;padding-bottom:10px}
+.looks__hint::after{content:"";display:block;width:44px;height:1px;background:var(--line);margin-top:10px}
+.looks__viewport{overflow:hidden}
+.looks__track{display:flex;gap:clamp(14px,2vw,30px);padding:0 var(--pad-x);will-change:transform}
+.look{flex:0 0 clamp(230px,28vw,360px);margin:0;opacity:0;transform:translate3d(46px,34px,0) rotate(2.4deg) scale(.95);
+  transition:opacity .85s var(--ease),transform 1s var(--ease)}
+.look.in{opacity:1;transform:none}
+.look__frame{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/4;background:var(--bg-soft);
+  box-shadow:0 40px 70px -42px rgba(23,19,16,.6)}
+.look__frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease)}
+.look.in .look__frame img{animation:lookDrift 11s ease-in-out infinite alternate}
+.look:hover .look__frame img{transform:scale(1.09)}
+@keyframes lookDrift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.6%,-1.8%,0)}}
+.look figcaption{display:flex;align-items:baseline;gap:9px;margin-top:12px;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted-2)}
+.look__num{color:var(--clay)}
+.look__name{font-family:var(--serif);font-size:clamp(17px,1.7vw,24px);letter-spacing:0;text-transform:none;color:var(--ink)}
+.look__meta{margin-left:auto;opacity:.75}
+.looks.is-static .looks__pin{position:static;height:auto;padding-top:clamp(60px,9vw,120px)}
+.looks.is-static .looks__track{overflow-x:auto;padding-bottom:20px}
+.looks.is-static .look{opacity:1;transform:none}
+@media (max-width:760px){
+  .look{flex:0 0 74vw}
+  .looks__head{flex-direction:column;align-items:flex-start;gap:8px}
+  .looks__hint{padding-bottom:0}
+  .looks__hint::after{margin-top:6px}
 }

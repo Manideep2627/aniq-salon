@@ -282,6 +282,87 @@ if ('ResizeObserver' in window && inkSection){
   new ResizeObserver(() => resize()).observe(inkSection);
 }
 
+/* ---------------------------------------------------------------- flying tools + looks */
+const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+const easeIO = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+const flierA = document.getElementById('flierA');
+const flierB = document.getElementById('flierB');
+const flierC = document.getElementById('flierC');
+
+function fly(el, t, from, to, rot0, rot1){
+  if (!el) return;
+  if (t <= 0 || t >= 1){ el.style.opacity = '0'; return; }
+  const e = easeIO(t);
+  const x = from[0] + (to[0] - from[0]) * e;
+  const y = from[1] + (to[1] - from[1]) * e;
+  const r = rot0 + (rot1 - rot0) * e;
+  const edge = Math.min(t, 1 - t) / 0.09;
+  el.style.opacity = Math.min(1, edge).toFixed(2);
+  el.style.transform = `translate3d(${x.toFixed(1)}vw,${y.toFixed(1)}vh,0) rotate(${r.toFixed(1)}deg)`;
+}
+
+const looksSec = document.getElementById('looks');
+const looksTrack = document.getElementById('looksTrack');
+const looksVp = looksSec ? looksSec.querySelector('.looks__viewport') : null;
+const lookCards = Array.from(document.querySelectorAll('.look'));
+
+function looksDist(){
+  if (!looksTrack || !looksVp) return 0;
+  return Math.max(0, looksTrack.scrollWidth - looksVp.clientWidth);
+}
+
+function layoutLooks(){
+  if (!looksSec) return;
+  if (reduce){ looksSec.classList.add('is-static'); looksSec.style.height = ''; return; }
+  looksSec.style.height = Math.round(window.innerHeight + looksDist() * 0.92) + 'px';
+}
+
+function sectionProgress(id){
+  const el = document.getElementById(id);
+  if (!el) return -1;
+  const r = el.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const total = r.height - vh;
+  if (total > 40) return clamp01(-r.top / total);
+  return clamp01((vh - r.top) / (vh + r.height));
+}
+
+function updateMotion(pageP){
+  if (reduce) return;
+
+  fly(flierA, clamp01(pageP / 0.11), [-16, 74], [94, -20], 14, -310);
+  fly(flierB, clamp01((sectionProgress('work') - 0.04) / 0.9), [96, 8], [-18, 86], -18, 250);
+  fly(flierC, clamp01((sectionProgress('looks') - 0.08) / 0.84), [-14, 62], [92, 88], -6, 190);
+
+  if (looksSec && looksTrack && !looksSec.classList.contains('is-static')){
+    const dist = looksDist();
+    const total = looksSec.offsetHeight - window.innerHeight;
+    const r = looksSec.getBoundingClientRect();
+    const t = total > 0 ? clamp01(-r.top / total) : 0;
+    looksTrack.style.transform = `translate3d(${(-t * dist).toFixed(1)}px,0,0)`;
+  }
+}
+
+if (lookCards.length){
+  if ('IntersectionObserver' in window && !reduce){
+    const lio = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); lio.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    lookCards.forEach(c => lio.observe(c));
+  } else {
+    lookCards.forEach(c => c.classList.add('in'));
+  }
+}
+
+layoutLooks();
+let looksRaf = 0;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(looksRaf);
+  looksRaf = requestAnimationFrame(() => { layoutLooks(); updateMotion(scrollP); });
+});
+window.addEventListener('load', layoutLooks);
+
 /* ---------------------------------------------------------------- scroll */
 const nav = document.getElementById('nav');
 const line = document.getElementById('scrollLine');
@@ -302,6 +383,8 @@ function onScroll(){
   if (objS) objS.style.transform = `translate3d(0,${(scrollY * -0.14).toFixed(1)}px,0) rotate(${(-14 + scrollY * 0.02).toFixed(2)}deg)`;
   if (objC) objC.style.transform = `translate3d(0,${(scrollY * -0.26).toFixed(1)}px,0) rotate(${(16 - scrollY * 0.03).toFixed(2)}deg)`;
   if (objB) objB.style.transform = `translate3d(0,${(scrollY * -0.34).toFixed(1)}px,0) rotate(${(-7 + scrollY * 0.04).toFixed(2)}deg)`;
+
+  updateMotion(p);
 
   parallax.forEach(el => {
     const r = el.getBoundingClientRect();
