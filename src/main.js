@@ -459,6 +459,28 @@ function sparkle(step){
   setTimeout(() => burst.remove(), 900);
 }
 
+function sparklePhoto(dot){
+  if (reduce || !dot) return;
+  const burst = document.createElement('span');
+  burst.className = 'spark-ring';
+  burst.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 12; i++){
+    const bit = document.createElement('i');
+    const a = (i / 12) * Math.PI * 2 + 0.2;
+    const edge = 47 + Math.random() * 5;          /* start on the rim of the circle */
+    const out = 16 + Math.random() * 20;
+    bit.style.left = (Math.cos(a) * edge).toFixed(1) + '%';
+    bit.style.top = (Math.sin(a) * edge).toFixed(1) + '%';
+    bit.style.setProperty('--x', (Math.cos(a) * out).toFixed(1) + 'px');
+    bit.style.setProperty('--y', (Math.sin(a) * out * 0.8 - 6).toFixed(1) + 'px');
+    bit.style.setProperty('--d', String(i * 18) + 'ms');
+    bit.style.setProperty('--s', (5 + Math.random() * 5).toFixed(1) + 'px');
+    burst.appendChild(bit);
+  }
+  dot.appendChild(burst);
+  setTimeout(() => burst.remove(), 1000);
+}
+
 function updateServices(){
   if (!servicesSec || !steps.length) return;
   if (servicesSec.classList.contains('is-static')) return;
@@ -496,7 +518,11 @@ function updateServices(){
     const idx = Math.min(steps.length - 1, Math.max(0, Math.floor(f)));
     const prev = stepRail.dataset.active;
     stepRail.dataset.active = String(idx);
-    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+    dots.forEach((d, i) => {
+      const was = d.classList.contains('is-active');
+      d.classList.toggle('is-active', i === idx);
+      if (!was && i === idx) sparklePhoto(d);
+    });
     if (prev !== undefined && prev !== '' && prev !== String(idx)) sparkle(steps[idx]);
   }
 }
