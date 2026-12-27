@@ -441,16 +441,18 @@ function sparkle(step){
   const burst = document.createElement('span');
   burst.className = 'spark-burst';
   burst.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 7; i++){
+  for (let i = 0; i < 9; i++){
     const bit = document.createElement('i');
-    const a = (i / 7) * Math.PI * 2 + 0.35;
-    const r = 24 + Math.random() * 34;
+    const a = (i / 9) * Math.PI * 2 + 0.35;
+    const r = 30 + Math.random() * 40;
     bit.style.setProperty('--x', (Math.cos(a) * r).toFixed(1) + 'px');
-    bit.style.setProperty('--y', (Math.sin(a) * r * 0.62 - 10).toFixed(1) + 'px');
-    bit.style.setProperty('--d', String(i * 26) + 'ms');
-    bit.style.setProperty('--s', (4 + Math.random() * 4).toFixed(1) + 'px');
+    bit.style.setProperty('--y', (Math.sin(a) * r * 0.62 - 12).toFixed(1) + 'px');
+    bit.style.setProperty('--d', String(i * 22) + 'ms');
+    bit.style.setProperty('--s', (6 + Math.random() * 5).toFixed(1) + 'px');
     burst.appendChild(bit);
   }
+  const core = document.createElement('b');
+  burst.appendChild(core);
   meta.appendChild(burst);
   setTimeout(() => burst.remove(), 900);
 }
