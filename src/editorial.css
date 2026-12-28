@@ -522,3 +522,30 @@ blockquote cite{color:var(--muted)}
   .svc__group{gap:clamp(8px,2.6vw,14px);margin-top:0;margin-bottom:clamp(10px,2vh,18px)}
   .svc__dot{width:clamp(76px,22.5vw,104px)}
 }
+
+/* ============================================================
+   fixes, 2026-12-28
+   1. the flying tool cut-outs are switched off in this design;
+      main.js still drove their inline opacity, so they landed on
+      the nav and on band copy. Keep them out of the page.
+   2. a band photo's own aspect ratio was setting the band height
+      (band two ran 1267px tall next to 891 and 827). The photo now
+      fills its column instead of measuring it.
+   3. the hero caption sits on the photo's white fade on phones;
+      give it a dark chip so it stays readable.
+   ============================================================ */
+
+.flier{display:none!important}
+
+.band__photo{min-height:0}
+.band__photo img{position:absolute;inset:0;width:100%;height:100%}
+@media (min-width:901px){.band{grid-auto-rows:1fr}}
+
+@media (max-width:900px){
+  .hero__photoTag{
+    left:16px;bottom:16px;
+    background:rgba(13,12,11,.62);color:#fff;
+    padding:8px 12px;border-radius:2px;
+    text-shadow:none;backdrop-filter:blur(4px);
+  }
+}
